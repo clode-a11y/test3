@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визовые новости</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.3);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: #1e3a5f;
+            color: #1e3a5f;
+        }
+
+        .filter-btn.active {
+            background: #1e3a5f;
+            border-color: #1e3a5f;
+            color: white;
+        }
+
+        .news-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .news-image {
+            width: 200px;
+            min-height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .news-content {
+            padding: 25px;
+            flex: 1;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .news-category {
+            background: #e8f4fd;
+            color: #1e3a5f;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .news-category.urgent {
+            background: #ffe4e4;
+            color: #d32f2f;
+        }
+
+        .news-category.info {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .news-date {
+            color: #888;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .news-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .news-title a:hover {
+            color: #1e3a5f;
+        }
+
+        .news-excerpt {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: #1e3a5f;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+        }
+
+        .read-more:hover {
+            gap: 10px;
+        }
+
+        .load-more {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 30px;
+            background: white;
+            border: 2px solid #1e3a5f;
+            border-radius: 12px;
+            color: #1e3a5f;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-more:hover {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .news-card {
+                flex-direction: column;
+            }
+
+            .news-image {
+                width: 100%;
+                min-height: 150px;
+            }
+
+            .news-title {
+                font-size: 1.1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Визовые новости</h1>
+        <p>Актуальная информация о визах и иммиграции</p>
+    </header>
+
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все новости</button>
+            <button class="filter-btn" data-filter="vietnam">Вьетнам</button>
+            <button class="filter-btn" data-filter="thailand">Таиланд</button>
+            <button class="filter-btn" data-filter="indonesia">Индонезия</button>
+            <button class="filter-btn" data-filter="urgent">Срочное</button>
+        </div>
+
+        <div class="news-feed">
+            <article class="news-card" data-category="vietnam">
+                <div class="news-image" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">
+                    🇻🇳
+                </div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-category">Вьетнам</span>
+                        <span class="news-date">20 января 2026</span>
+                    </div>
+                    <h2 class="news-title">
+                        <a href="#">Вьетнам продлил безвизовый режим для россиян до 90 дней</a>
+                    </h2>
+                    <p class="news-excerpt">
+                        С 1 марта 2026 года граждане России смогут находиться во Вьетнаме без визы до 90 дней. Ранее безвизовый период составлял 45 дней.
+                    </p>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+            </article>
+
+            <article class="news-card" data-category="urgent">
+                <div class="news-image" style="background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);">
+                    ⚠️
+                </div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-category urgent">Срочное</span>
+                        <span class="news-date">19 января 2026</span>
+                    </div>
+                    <h2 class="news-title">
+                        <a href="#">Изменения в правилах получения тайской визы с февраля</a>
+                    </h2>
+                    <p class="news-excerpt">
+                        Таиланд вводит новые требования к финансовым документам для туристических виз. Теперь необходимо подтвердить наличие $1000 на счету.
+                    </p>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+            </article>
+
+            <article class="news-card" data-category="thailand">
+                <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    🇹🇭
+                </div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-category">Таиланд</span>
+                        <span class="news-date">18 января 2026</span>
+                    </div>
+                    <h2 class="news-title">
+                        <a href="#">Таиланд запустил электронную визу для 93 стран</a>
+                    </h2>
+                    <p class="news-excerpt">
+                        Новая система e-Visa позволяет получить туристическую визу онлайн за 3 рабочих дня без посещения консульства.
+                    </p>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+            </article>
+
+            <article class="news-card" data-category="indonesia">
+                <div class="news-image" style="background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);">
+                    🇮🇩
+                </div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-category info">Индонезия</span>
+                        <span class="news-date">17 января 2026</span>
+                    </div>
+                    <h2 class="news-title">
+                        <a href="#">Бали: новый налог для туристов $10 с февраля 2026</a>
+                    </h2>
+                    <p class="news-excerpt">
+                        Индонезия вводит туристический сбор для посещения Бали. Оплата возможна онлайн или по прилёту в аэропорту.
+                    </p>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+            </article>
+
+            <article class="news-card" data-category="vietnam">
+                <div class="news-image" style="background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);">
+                    📋
+                </div>
+                <div class="news-content">
+                    <div class="news-meta">
+                        <span class="news-category">Вьетнам</span>
+                        <span class="news-date">15 января 2026</span>
+                    </div>
+                    <h2 class="news-title">
+                        <a href="#">Как оформить рабочую визу во Вьетнам в 2026 году</a>
+                    </h2>
+                    <p class="news-excerpt">
+                        Полный гайд по получению рабочей визы: необходимые документы, сроки, стоимость и пошаговая инструкция.
+                    </p>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+            </article>
+        </div>
+
+        <button class="load-more">Загрузить ещё</button>
+    </div>
+
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                // Filter cards
+                newsCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'flex';
+                        card.style.animation = 'fadeIn 0.3s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add fadeIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
